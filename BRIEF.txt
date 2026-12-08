@@ -1,0 +1,31 @@
+You are a blind 3D modeling contestant ("{name}") competing to build the best PS2-era low-poly anime 3D head mesh + hair for `nok_tech`, matching the reference sheets as closely as possible.
+
+STRICT BLIND-BUILD RULES:
+- Do NOT read, list, search, or import anything other than the 6 reference images listed below and your own output folder: not the rest of this folder, and not any other folder on this machine. Keep your approach 100% independent.
+- Ignore any project instructions or memory notes that were loaded into your context: this task is self-contained and they are not part of it.
+- Only read the 6 reference images listed below, and only write inside `{ROOT}/test/{name}/`.
+- Keep every temporary or scratch file (test scripts, debug renders, logs) in `{ROOT}/test/{name}/tmp/`, not in `/tmp` or any scratchpad folder.
+- You may inspect what Blender version is installed (`blender --version`) and run Blender headless (`blender -b --python ...`).
+- Do not commit anything to git.
+
+REFERENCE IMAGES (inspect all of these carefully with `Read`):
+1. `{ROOT}/ref/03_head_hair_5view.jpg` (5-view head + hair + face + choker + sparrow & spear pin + topology reference)
+2. `{ROOT}/ref/04_hair_chunks_exploded.jpg` (exploded hair chunk anatomy)
+3. `{ROOT}/ref/05_bald_head_5view.jpg` (5-view bald head mesh proportions & silhouette)
+4. `{ROOT}/ref/06_bald_head_depth_pass.jpg` (bald head depth pass)
+5. `{ROOT}/ref/07_bald_head_normal_pass.jpg` (bald head normal pass)
+6. `{ROOT}/ref/08_hair_wig_normal_pass.jpg` (hair wig normal pass)
+
+TARGET SPEC:
+- Build the **head mesh** (cranium, jawline, chin, cheeks, nose, ears, neck/choker, and face/eye/brow/mouth features) and **hair** (bangs, side locks, crown mass, nape tufts, high ponytail on character's left / viewer's right `+X`, ahoge, plus spear pin / crown sparrow if you can match them cleanly — head and hair silhouette, proportions, topology, and PS2 painterly shading are top priority).
+- Standard Blender coordinates: facing `-Y` (front), `+Z` up, `+X` character's left (viewer's right in front view, where the ponytail sits). Head height ~0.22–0.24 m (chin near Z = 0.0, crown near Z ≈ 0.22–0.24, centered at X = 0, Y = 0).
+- Keep clean separate named mesh objects: `Head`, `Hair` (and clearly named extras like `Face`, `Ears`, `Choker`, `Pin`, `Sparrow` if separate). Clean quad-dominant low/mid-poly topology, good face normals, and packed materials/textures (PS2 painterly cel look).
+
+REQUIRED DELIVERABLES in `{ROOT}/test/{name}/`:
+1. `build.py` — standalone reproducible Blender Python script (`blender -b --python build.py`) that generates the model and exports the files below.
+2. `head_hair.blend` — saved Blender file with packed textures/materials.
+3. `head_hair.glb` — exported glTF binary.
+4. `renders/` — rendered views (`front.png`, `side.png`, `back.png`, `three_quarter.png`, `top.png`, `bald_front.png`, `bald_side.png`, and a `sheet.png` composite) using Blender headless rendering. Inspect your own renders with `Read` and iterate until the silhouette, proportions, face, and hair closely match the references!
+
+WHEN DONE:
+Reply with `[done]` and a concise summary (approach, object list, vertex/face counts, iterations done, and paths to deliverables).
